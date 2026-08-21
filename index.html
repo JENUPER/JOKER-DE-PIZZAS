@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Joker de Pizzas - Calculadora de Masa y Fermentación</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <style>
+    /* REGLAS ESPECÍFICAS PARA IMPRESIÓN / GUARDADO EN PDF */
+    @media print {
+      body {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-card {
+        background-color: #ffffff !important;
+        border: 1px solid #cbd5e1 !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+      }
+      .print-text-dark {
+        color: #0f172a !important;
+      }
+      .print-border {
+        border-color: #cbd5e1 !important;
+      }
+      .print-badge {
+        background-color: #f1f5f9 !important;
+        color: #0f172a !important;
+        border: 1px solid #cbd5e1 !important;
+      }
+      .print-logo {
+        width: 70px !important;
+        height: 70px !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen p-4 md:p-8 font-sans">
+
+  <div class="max-w-5xl mx-auto space-y-6">
+    
+    <!-- Encabezado con Logo "Joker de Pizzas" y Botón de Impresión -->
+    <header class="flex flex-col md:flex-row justify-between items-center border-b border-slate-800 pb-5 gap-4">
+      <div class="flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left">
+        <!-- LOGO JOKER DE PIZZAS -->
+        <img src="Gemini_Generated_Image_8znp6e8znp6e8znp.jpg" 
+             alt="Logo Joker de Pizzas" 
+             class="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-2 border-amber-500/80 shadow-lg shadow-amber-500/10 print-logo">
+        
+        <div class="space-y-1">
+          <h1 class="text-3xl md:text-4xl font-extrabold text-amber-500 tracking-tight">
+            Joker de Pizzas
+          </h1>
+          <p class="text-slate-400 text-sm md:text-base font-medium">
+            Hoja de producción de masa y cronograma técnico de fermentación
+          </p>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE IMPRESIÓN / PDF (Oculto al imprimir) -->
+      <button onclick="window.print()" 
+              class="no-print bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold px-5 py-2.5 rounded-xl shadow-lg flex items-center gap-2 transition-all cursor-pointer">
+        <span>🖨️</span>
+        <span>Imprimir / Guardar en PDF</span>
+      </button>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Panel de Controles -->
+      <section class="lg:col-span-6 bg-slate-800/80 backdrop-blur border border-slate-700/60 rounded-2xl p-5 md:p-6 shadow-xl space-y-5 no-print">
+        <h2 class="text-lg font-bold text-amber-400 border-b border-slate-700 pb-2">
+          1. Parámetros de la Masa
+        </h2>
+
+        <!-- Cantidad y Peso de Bolas -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="bolas" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              Nº de Bolas
+            </label>
+            <input type="number" id="bolas" value="10" min="1" step="1" 
+                   class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="pesoBola" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              Peso Bola (g)
+            </label>
+            <input type="number" id="pesoBola" value="250" min="50" step="5" 
+                   class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+        </div>
+
+        <!-- Hidratación con Slider e Input -->
+        <div class="space-y-1">
+          <div class="flex justify-between items-center text-xs font-semibold uppercase tracking-wider">
+            <label for="hidratacion" class="text-slate-300">Hidratación (%)</label>
+            <span id="valHidratacion" class="text-amber-400 text-base font-bold">65%</span>
+          </div>
+          <input type="range" id="hidratacion" min="50" max="85" value="65" step="1" 
+                 class="w-full accent-amber-500 h-2 bg-slate-700 rounded-lg appearance-none cursor-pointer">
+        </div>
+
+        <!-- Sal y Levadura -->
+        <div class="grid grid-cols-2 gap-4">
+          <div>
+            <label for="sal" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              Sal (%)
+            </label>
+            <input type="number" id="sal" value="2.5" min="0" step="0.1" 
+                   class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+          <div>
+            <label for="tipoLevadura" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              Tipo Levadura
+            </label>
+            <select id="tipoLevadura" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+              <option value="fresca">Fresca (Prensada)</option>
+              <option value="seca">Seca Instantánea</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Porcentaje de Levadura -->
+        <div>
+          <label for="porcentajeLevadura" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+            Levadura (%)
+          </label>
+          <input type="number" id="porcentajeLevadura" value="0.2" min="0.01" step="0.05" 
+                 class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+        </div>
+      </section>
+
+      <!-- Panel de Resultados de Ingredientes -->
+      <section class="lg:col-span-6 bg-slate-800/80 backdrop-blur border border-slate-700/60 rounded-2xl p-5 md:p-6 shadow-xl flex flex-col justify-between space-y-4 print-card">
+        <div class="space-y-4">
+          <div class="flex justify-between items-center border-b border-slate-700 pb-2 print-border">
+            <h2 class="text-lg font-bold text-amber-400 print-text-dark">2. Receta Exacta de Ingredientes</h2>
+            <span id="pesoTotalMasa" class="text-xs bg-amber-500/10 text-amber-400 font-bold px-2.5 py-1 rounded-full border border-amber-500/20 print-badge">
+              Masa total: 0 g
+            </span>
+          </div>
+
+          <ul class="divide-y divide-slate-700/50 print-border">
+            <li class="py-3 flex justify-between items-center">
+              <span class="text-slate-300 font-medium print-text-dark">🌾 Harina</span>
+              <span id="resHarina" class="text-xl font-bold text-white print-text-dark">0 g</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="text-slate-300 font-medium print-text-dark">💧 Agua</span>
+              <span id="resAgua" class="text-xl font-bold text-sky-400 print-text-dark">0 g</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="text-slate-300 font-medium print-text-dark">🧂 Sal</span>
+              <span id="resSal" class="text-xl font-bold text-slate-100 print-text-dark">0 g</span>
+            </li>
+            <li class="py-3 flex justify-between items-center">
+              <span class="text-slate-300 font-medium print-text-dark">🧫 Levadura</span>
+              <span id="resLevadura" class="text-xl font-bold text-amber-300 print-text-dark">0 g</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="bg-slate-900/60 rounded-xl p-3 border border-slate-700/40 text-xs text-slate-400 flex items-center gap-2 print-card">
+          <span class="text-lg">💡</span>
+          <span class="print-text-dark">Valores calculados según los Porcentajes del Panadero tomando la harina como base (100%).</span>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- SECCIÓN DE FERMENTACIÓN Y TIEMPOS -->
+    <section class="bg-slate-800/80 backdrop-blur border border-slate-700/60 rounded-2xl p-5 md:p-6 shadow-xl space-y-6 print-card">
+      <div class="flex flex-col md:flex-row md:items-center justify-between border-b border-slate-700 pb-3 gap-2 print-border">
+        <h2 class="text-lg font-bold text-amber-400 print-text-dark flex items-center gap-2">
+          <span>⏱️</span> Planificador de Fermentación y Cronograma
+        </h2>
+        <span class="text-xs text-slate-400 print-text-dark">Tiempos calculados según hora límite de horneado</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        
+        <!-- Parámetros del Cronograma (Controles ocultos en impresión) -->
+        <div class="lg:col-span-5 space-y-4 no-print">
+          <div>
+            <label for="horaServicio" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+              Hora Objetivo para Hornear
+            </label>
+            <input type="time" id="horaServicio" value="19:30" 
+                   class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-bold text-lg focus:outline-none focus:ring-2 focus:ring-amber-500">
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="horasBloque" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                Bloque / En Masa (h)
+              </label>
+              <input type="number" id="horasBloque" value="16" min="0" step="1" 
+                     class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+              <label for="horasBola" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                En Bolas (h)
+              </label>
+              <input type="number" id="horasBola" value="8" min="1" step="1" 
+                     class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-4">
+            <div>
+              <label for="tempAmbiente" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                Temp. Ambiente (°C)
+              </label>
+              <input type="number" id="tempAmbiente" value="22" min="10" max="40" step="1" 
+                     class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+            </div>
+            <div>
+              <label for="usaNevera" class="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-1">
+                ¿Usa Nevera (4°C)?
+              </label>
+              <select id="usaNevera" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2.5 text-white font-semibold focus:outline-none focus:ring-2 focus:ring-amber-500">
+                <option value="bloque">En Bloque (Frio)</option>
+                <option value="bola">En Bolas (Frio)</option>
+                <option value="no" selected>No (Directo T.A.)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Timeline Inverso Proyectado -->
+        <div class="lg:col-span-7 bg-slate-900/60 rounded-xl p-4 border border-slate-700/50 flex flex-col justify-between print-card">
+          <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 print-text-dark">
+            Cronograma Paso a Paso
+          </h3>
+
+          <div class="relative border-l-2 border-amber-500/40 ml-3 space-y-6 my-2 print-border">
+            
+            <!-- Paso 1: Amasado -->
+            <div class="ml-6 relative">
+              <span class="absolute -left-[31px] top-1 bg-amber-500 text-slate-900 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">1</span>
+              <div class="flex justify-between items-baseline">
+                <h4 class="font-bold text-amber-400 print-text-dark">Amasado e Inicio</h4>
+                <span id="horaAmasado" class="font-mono text-sm bg-amber-500/10 text-amber-300 px-2 py-0.5 rounded border border-amber-500/20 print-badge">--:--</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5 print-text-dark" id="descAmasado">
+                Mezclar ingredientes y dejar reposar la masa entera.
+              </p>
+            </div>
+
+            <!-- Paso 2: Boleado -->
+            <div class="ml-6 relative">
+              <span class="absolute -left-[31px] top-1 bg-slate-700 text-slate-300 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">2</span>
+              <div class="flex justify-between items-baseline">
+                <h4 class="font-bold text-slate-200 print-text-dark">División y Boleado</h4>
+                <span id="horaBoleado" class="font-mono text-sm bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700 print-badge">--:--</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5 print-text-dark" id="descBoleado">
+                Dividir la masa en bolas individuales y meter en las cajas.
+              </p>
+            </div>
+
+            <!-- Paso 3: Horneado -->
+            <div class="ml-6 relative">
+              <span class="absolute -left-[31px] top-1 bg-emerald-500 text-slate-900 w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold">3</span>
+              <div class="flex justify-between items-baseline">
+                <h4 class="font-bold text-emerald-400 print-text-dark">Listas para Apertura / Servicio</h4>
+                <span id="horaObjetivo" class="font-mono text-sm bg-emerald-500/10 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/20 print-badge">--:--</span>
+              </div>
+              <p class="text-xs text-slate-400 mt-0.5 print-text-dark">
+                Bolas con el volumen óptimo para estirar y hornear.
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Resumen del proceso -->
+          <div class="mt-4 pt-3 border-t border-slate-800 flex justify-between items-center text-xs print-border">
+            <span class="text-slate-400 print-text-dark">Tiempo Total de Proceso:</span>
+            <span id="tiempoTotalProceso" class="font-bold text-white print-text-dark">24 horas</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Lógica de Cálculo -->
+  <script>
+    const inputs = [
+      'bolas', 'pesoBola', 'hidratacion', 'sal', 'tipoLevadura', 'porcentajeLevadura',
+      'horaServicio', 'horasBloque', 'horasBola', 'tempAmbiente', 'usaNevera'
+    ];
+
+    function calcular() {
+      // 1. CÁLCULO DE INGREDIENTES
+      const bolas = parseFloat(document.getElementById('bolas').value) || 0;
+      const pesoBola = parseFloat(document.getElementById('pesoBola').value) || 0;
+      const pctHidratacion = parseFloat(document.getElementById('hidratacion').value) || 0;
+      const pctSal = parseFloat(document.getElementById('sal').value) || 0;
+      let pctLevadura = parseFloat(document.getElementById('porcentajeLevadura').value) || 0;
+      const tipoLevadura = document.getElementById('tipoLevadura').value;
+
+      document.getElementById('valHidratacion').textContent = `${pctHidratacion}%`;
+
+      const levaduraEfectiva = (tipoLevadura === 'seca') ? (pctLevadura / 3) : pctLevadura;
+      const masaTotal = bolas * pesoBola;
+      const pctTotal = 100 + pctHidratacion + pctSal + levaduraEfectiva;
+
+      const harina = (masaTotal / pctTotal) * 100;
+      const agua = (harina * pctHidratacion) / 100;
+      const sal = (harina * pctSal) / 100;
+      const levadura = (harina * levaduraEfectiva) / 100;
+
+      document.getElementById('pesoTotalMasa').textContent = `Masa total: ${Math.round(masaTotal)} g (${bolas} bolas x ${pesoBola}g)`;
+      document.getElementById('resHarina').textContent = `${Math.round(harina)} g`;
+      document.getElementById('resAgua').textContent = `${Math.round(agua)} g (${Math.round(agua)} ml)`;
+      document.getElementById('resSal').textContent = `${sal.toFixed(1)} g`;
+      document.getElementById('resLevadura').textContent = `${levadura.toFixed(2)} g`;
+
+      // 2. CÁLCULO DE TIEMPOS Y CRONOGRAMA
+      const horaServicioStr = document.getElementById('horaServicio').value;
+      const hBloque = parseFloat(document.getElementById('horasBloque').value) || 0;
+      const hBola = parseFloat(document.getElementById('horasBola').value) || 0;
+      const usaNevera = document.getElementById('usaNevera').value;
+
+      const horasTotales = hBloque + hBola;
+
+      const ahora = new Date();
+      const [horasObj, minsObj] = horaServicioStr.split(':').map(Number);
+      
+      let fechaObjetivo = new Date(ahora.getFullYear(), ahora.getMonth(), ahora.getDate(), horasObj, minsObj);
+      let fechaBoleado = new Date(fechaObjetivo.getTime() - (hBola * 60 * 60 * 1000));
+      let fechaAmasado = new Date(fechaBoleado.getTime() - (hBloque * 60 * 60 * 1000));
+
+      const formatoOp = { hour: '2-digit', minute: '2-digit' };
+      const formatoDia = { weekday: 'short', hour: '2-digit', minute: '2-digit' };
+
+      const esDistintoDia = (d1, d2) => d1.getDay() !== d2.getDay();
+
+      document.getElementById('horaObjetivo').textContent = fechaObjetivo.toLocaleTimeString([], formatoOp);
+      document.getElementById('horaBoleado').textContent = esDistintoDia(fechaBoleado, fechaObjetivo) 
+        ? fechaBoleado.toLocaleDateString([], formatoDia) 
+        : fechaBoleado.toLocaleTimeString([], formatoOp);
+      
+      document.getElementById('horaAmasado').textContent = esDistintoDia(fechaAmasado, fechaObjetivo) 
+        ? fechaAmasado.toLocaleDateString([], formatoDia) 
+        : fechaAmasado.toLocaleTimeString([], formatoOp);
+
+      document.getElementById('tiempoTotalProceso').textContent = `${horasTotales} horas de fermentación acumulada`;
+
+      const descBloque = (usaNevera === 'bloque') ? 'Fermentación en frío (nevera a 4°C).' : 'Fermentación a temp. ambiente.';
+      const descBola = (usaNevera === 'bola') ? 'Maduración en bolas en frío (sacar 2h antes de usar).' : 'Fermentación de bolas a temp. ambiente.';
+
+      document.getElementById('descAmasado').textContent = `Inicia masa en bloque (${hBloque}h). ${descBloque}`;
+      document.getElementById('descBoleado').textContent = `Formar bolas de ${pesoBola}g (${hBola}h). ${descBola}`;
+    }
+
+    // Event listeners para actualización en tiempo real
+    inputs.forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', calcular);
+      el.addEventListener('change', calcular);
+    });
+
+    // Inicializar al cargar
+    calcular();
+  </script>
+
+</body>
+</html>
